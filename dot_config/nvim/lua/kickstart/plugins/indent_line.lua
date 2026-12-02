@@ -1,9 +1,3 @@
-return {
-  { -- Add indentation guides even on blank lines
-    'lukas-reineke/indent-blankline.nvim',
-    -- Enable `lukas-reineke/indent-blankline.nvim`
-    -- See `:help ibl`
-    main = 'ibl',
-    opts = {},
-  },
-}
+-- Indent guides are provided by snacks.indent + snacks.scope
+-- (see lua/custom/plugins/editor.lua).
+return {}

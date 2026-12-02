@@ -71,6 +71,12 @@ return {
             vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
           end
 
+          -- which-key doesn't automatically index buffer-local mappings, so
+          -- register the LSP group explicitly to make it show up in the popup.
+          require('which-key').add {
+            { '<leader>l', group = '[L]SP', buffer = event.buf },
+          }
+
           -- Jump to the definition of the word under your cursor.
           --  This is where a variable was first declared, or where a function is defined, etc.
           --  To jump back, press <C-t>.
@@ -105,7 +111,7 @@ return {
           map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
 
           -- Restart language servers attached to this buffer (stale caches, etc.)
-          map('<leader>lR', '<cmd>LspRestart<cr>', '[L]SP: [R]estart servers')
+          map('<leader>lR', '<cmd>lsp restart<cr>', '[L]SP: [R]estart servers')
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           --  For example, in C this would take you to the header.

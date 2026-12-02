@@ -67,6 +67,22 @@ return {
       -- Fuzzy finder. `ui_select = true` is the default, which routes
       -- vim.ui.select() through the picker (replacing telescope-ui-select).
       picker = {},
+      -- Indent guides + active scope highlight (replaces indent-blankline).
+      indent = {},
+      scope = {},
+      -- Toast-style vim.notify replacement with history (Snacks.notifier.show_history()).
+      notifier = {},
+      -- vim.ui.input() replacement (rename prompts, etc.).
+      input = {},
+      -- Disable heavy plugins for huge files / render a file before plugins load.
+      bigfile = {},
+      quickfile = {},
+      -- LSP-aware file rename (updates imports). Wired to neo-tree events below.
+      rename = {},
+      -- Dim inactive code outside the current scope. Toggle with <leader>uD.
+      dim = {},
+      -- Distraction-free mode. Toggle with <leader>uz.
+      zen = {},
       terminal = {
         -- Don't force insert mode on every BufEnter: after <Esc><Esc> you stay
         -- in normal mode until you press i, like any other buffer.
@@ -92,6 +108,22 @@ return {
       },
     },
     init = function()
+      -- Declarative option toggles. Each :map() call also registers the state
+      -- with which-key, so the popup shows whether the option is on or off.
+      vim.api.nvim_create_autocmd('User', {
+        pattern = 'VeryLazy',
+        callback = function()
+          Snacks.toggle.option('spell', { name = 'Spelling' }):map '<leader>us'
+          Snacks.toggle.option('wrap', { name = 'Wrap' }):map '<leader>uw'
+          Snacks.toggle.line_number():map '<leader>ul'
+          Snacks.toggle.diagnostics():map '<leader>ud'
+          Snacks.toggle.treesitter():map '<leader>uT'
+          Snacks.toggle.inlay_hints():map '<leader>uh'
+          Snacks.toggle.dim():map '<leader>uD'
+          Snacks.toggle.zen():map '<leader>uz'
+        end,
+      })
+
       -- Toggleable terminals that share a single bottom-split "space".
       -- Each command gets its own persistent terminal (separate `count` id), so
       -- all three keep running in the background; opening one hides whichever is
