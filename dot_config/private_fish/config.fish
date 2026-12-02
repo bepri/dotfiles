@@ -40,7 +40,7 @@ set -g __fish_git_prompt_showstaged yes
 set -g __fish_git_prompt_showdirtystate yes
 set -g __fish_git_prompt_showuntrackedfiles yes
 set -g __fish_git_prompt_showstashstate yes
-set -g __fish_git_prompt_showupstream none
+set -g __fish_git_prompt_showupstream informative
 set -g __fish_git_prompt_show_informative_status no
 
 # Git symbols - clean repo shows just branch name, stash uses *
@@ -49,3 +49,6 @@ set -g __fish_git_prompt_char_dirtystate '!'
 set -g __fish_git_prompt_char_untrackedfiles '?'
 set -g __fish_git_prompt_char_stashstate '*'
 set -g __fish_git_prompt_char_cleanstate ''
+set -g __fish_git_prompt_char_upstream_ahead \uf176
+set -g __fish_git_prompt_char_upstream_behind \uf175
+set -g __fish_git_prompt_char_upstream_prefix ''

@@ -1,0 +1,4 @@
+# Common files I create while working but never wish to commit.
+PLAN.md
+*.log
+findings/

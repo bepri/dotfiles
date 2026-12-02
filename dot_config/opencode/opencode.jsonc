@@ -24,11 +24,15 @@
     },
     "edit": {
       "*": "allow",
-      "/mnt/host-home/**": "deny"
+      "/mnt/host-home/**": "deny",
+      "~/dev/**": "allow",
+      "~/work/**": "allow"
     },
     "external_directory": {
       "/tmp/**": "allow",
-      "/mnt/host-home/**": "allow"
+      "/mnt/host-home/**": "allow",
+      "~/dev/**": "allow",
+      "~/work/**": "allow"
     },
     "read": {
       "*": "allow",
