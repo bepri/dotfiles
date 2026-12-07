@@ -1,4 +1,19 @@
 # opencode's npm cache for the plugin SDK — auto-recreated on demand, and huge.
+# Opencode packaging fluff
 .config/opencode/node_modules
 .config/opencode/package.json
 .config/opencode/package-lock.json
+
+# Ante local content
+.ante/auth
+.ante/sessions
+.ante/logs
+.ante/run
+.ante/bin
+.ante/.system
+.ante/projects
+.ante/user_input_history.jsonl
+.ante/installation-id
+.ante/versions.json
+.ante/tip_history.json
+.ante/settings.json.lock
