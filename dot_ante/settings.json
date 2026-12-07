@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-4-argon",
+  "provider": "openrouter",
+  "providers": {
+    "openrouter": {
+      "model": "google/gemini-4-argon"
+    }
+  },
+  "permission_mode": "auto",
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Edit",
+      "Write",
+      "Read",
+      "Edit(~/dev/**)",
+      "Edit(~/work/**)",
+      "Edit(/tmp/**)",
+      "Write(~/dev/**)",
+      "Write(~/work/**)",
+      "Write(/tmp/**)",
+      "Read(~/dev/**)",
+      "Read(~/work/**)",
+      "Read(/tmp/**)",
+      "Read(/mnt/host-home/**)"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(git push * --delete*)",
+      "Bash(git push * main)",
+      "Bash(git push * master)",
+      "Bash(gh repo delete*)",
+      "Bash(gh repo archive*)",
+      "Bash(sudo *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Edit(/mnt/host-home/**)",
+      "Write(/mnt/host-home/**)",
+      "Read(*.env)",
+      "Read(*.env.*)",
+      "Read(**/*.env)",
+      "Read(**/*.env.*)"
+    ]
+  },
+  "mcp_servers": {
+    "jira": {
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    }
+  },
+  "has_completed_onboarding": true
+}
