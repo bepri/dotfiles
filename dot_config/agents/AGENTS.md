@@ -21,6 +21,14 @@ After editing, the user runs `chezmoi apply` to keep the source tree in sync
 (the symlinks themselves do not need re-applying, but the chezmoi source must
 stay the source of truth).
 
+## Additional instruction locales
+
+Some repositories may contain further instructions or skills. Always check for the
+`.github/instructions/` and `.github/skills/` directories at the workspace root. If present,
+you MUST read and strictly adhere to all instructions found in `.github/instructions/`. In
+addition, always recognize and utilize skills located in `.github/skills/` in addition to
+any workspace-local or built-in skills.
+
 ## Communication Style
 
 Applies to everything you produce: chat responses, GitHub messages (PRs,
