@@ -1,5 +1,26 @@
 # General
 
+## Canonical agent configuration
+
+Global agent instructions and skills live in one harness-agnostic place:
+
+- `~/.config/agents/AGENTS.md` — this file: global instructions for every AI
+  harness.
+- `~/.config/agents/skills/<name>/SKILL.md` — global skills.
+
+Harnesses do not read that directory directly. Each one gets symlinks into its
+own config directory, managed by chezmoi:
+
+- `~/.ante/AGENTS.md` and `~/.ante/skills` → `~/.config/agents/...`
+- `~/.config/opencode/AGENTS.md` and `~/.config/opencode/skills` →
+  `~/.config/agents/...`
+
+Edit the canonical files under `~/.config/agents/`, never the symlinked copies.
+Do not replace a symlink with a regular file: that silently forks the config.
+After editing, the user runs `chezmoi apply` to keep the source tree in sync
+(the symlinks themselves do not need re-applying, but the chezmoi source must
+stay the source of truth).
+
 ## Communication Style
 
 Applies to everything you produce: chat responses, GitHub messages (PRs,
@@ -43,7 +64,7 @@ auto-memory.
 - Save a learning at the narrowest scope that covers everywhere it applies:
   one repo → that repo's `AGENTS.md` or auto-memory; several repos under
   `~/work` → `~/work/AGENTS.md`; all projects, work and personal →
-  `~/.ante/AGENTS.md`. When a repo-specific learning proves to apply to sibling
+  `~/.config/agents/AGENTS.md`. When a repo-specific learning proves to apply to sibling
   repos, promote it to `~/work/AGENTS.md` and remove the narrower copy.
 - Keep `~/work/AGENTS.md` concise and prune stale entries.
 
