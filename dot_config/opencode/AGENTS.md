@@ -20,7 +20,7 @@ section applies to you.
 If you are not in a container, the user is likely asking you to either modify their local shell
 config (proceed as usual) or their OpenCode config. If you are editing the OpenCode config,
 duplicate changes to exist both locally and under the `imani` user in the LXC instance named
-"opencode", unless instructed otherwise.
+"agents", unless instructed otherwise.
 
 ## Host Home Directory
 

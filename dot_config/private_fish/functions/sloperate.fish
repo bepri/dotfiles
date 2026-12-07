@@ -29,5 +29,5 @@ function sloperate
         --env SHELL=/bin/bash         \
         --env PATH="$PATH"            \
         --env GH_TOKEN="$gh_token"    \
-        opencode -- opencode $argv
+        agents -- ante $argv
 end

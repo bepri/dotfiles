@@ -29,5 +29,5 @@ function slopshell
         --env SHELL=/usr/bin/fish     \
         --env PATH="$PATH"            \
         --env GH_TOKEN="$gh_token"    \
-        opencode -- /usr/bin/fish
+        agents -- /usr/bin/fish
 end

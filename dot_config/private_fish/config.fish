@@ -8,6 +8,7 @@ set -gx PNPM_HOME ~/.local/share/pnpm
 
 # List of paths to add to the PATH if they exist on the machine.
 set -l extra_paths \
+    ~/.ante/bin    \
     ~/.cargo/bin   \
     ~/work/bin     \
     ~/go/bin       \
