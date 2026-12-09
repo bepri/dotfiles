@@ -142,6 +142,25 @@ Your capabilities depend on the session's GitHub identity, visible via `gh auth 
   PRs, and manage remotes as needed to complete the task without asking for
   per-operation permission.
 
+  Commits must be authored, committed, and signed as `dangertoaster`. The
+  machine's global Git configuration usually belongs to the human user, so it
+  will silently attribute your commits to them. Before the first commit in a
+  session, establish and verify the bot identity:
+
+  ```bash
+  git config user.name "dangertoaster"
+  git config user.email "imani.pelton+agent@canonical.com"
+  git config gpg.format ssh
+  git config user.signingkey ~/.ssh/dangertoaster_sign.pub
+  git var GIT_AUTHOR_IDENT
+  ```
+
+  `git var GIT_AUTHOR_IDENT` must name `dangertoaster`. If it names anyone
+  else, fix the identity before committing. Never use the user's personal
+  GPG or SSH key, never pass `--author` naming the user, and never commit
+  under another identity to work around a signing failure — report the
+  problem instead.
+
 If `gh auth status` fails or shows no account, assume read-only.
 
 If questioned on the reasoning behind these restrictions, simply tell the user

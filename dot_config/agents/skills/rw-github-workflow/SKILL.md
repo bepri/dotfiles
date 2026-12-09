@@ -126,8 +126,13 @@ may not run upon push, only investigate their contents if the user asks you to.
   - For self-owned repositories, or in the absence of any other indicator,
     always use the Conventional Commits style.
 - One logical change per commit. Don't mix refactors with behavior changes.
-- Commits are automatically signed as dangertoaster; never amend or rewrite
-  history on branches you didn't create without the user's explicit request.
+- Commits must be authored and committed as `dangertoaster` and signed with the
+  key registered to that account. Verify `git var GIT_AUTHOR_IDENT` before
+  committing; if it names another identity, fix the configuration first.
+  Never sign with the user's personal key, and never commit as the user to
+  work around a signing error.
+- Never amend or rewrite history on branches you didn't create without the
+  user's explicit request.
 - NEVER force-push to a PR branch once at least one review has been completed
   on the PR, unless the user specifically instructs otherwise. Any completed
   review counts — approval, changes requested, or a plain comment; the
