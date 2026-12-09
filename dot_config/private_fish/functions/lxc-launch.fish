@@ -6,8 +6,14 @@ function lxc-launch
      set expect_type false
      for arg in $argv
          if $expect_type
-             if not contains -- $arg ai work
-                 echo "lxc-launch: unknown container type '$arg' (expected: ai, work)" >&2
+             if test -z "$arg"
+                 echo "lxc-launch: --type requires a non-empty argument" >&2
+                 return 1
+             end
+             set -l known_types (cat ~/.config/fish/container_types.txt)
+             if not contains -- $arg $known_types
+                 echo "lxc-launch: unknown container type '$arg' (known: $known_types)" >&2
+                 echo "lxc-launch: add new types to ~/.config/fish/container_types.txt" >&2
                  return 1
              end
              set container_type $arg
@@ -24,7 +30,7 @@ function lxc-launch
      end
 
      if $expect_type
-         echo "lxc-launch: --type requires an argument (ai, work)" >&2
+         echo "lxc-launch: --type requires an argument" >&2
          return 1
      end
 
@@ -101,6 +107,8 @@ function lxc-launch
 
      # Run chezmoi as imani with a proper logind session
      # CHEZMOI_CONTAINER_TYPE drives type-specific template rendering (e.g. gitconfig identity)
+     # on the first run. The run_before_set-container-type.sh script records it
+     # so later runs don't need the environment variable.
      lxc exec --env DEBIAN_FRONTEND=noninteractive --env NEEDRESTART_MODE=a $container -- su -l imani -c \
          "CHEZMOI_CONTAINER_TYPE=$container_type chezmoi init --apply https://github.com/bepri/dotfiles"
 

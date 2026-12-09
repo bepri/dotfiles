@@ -1,4 +1,22 @@
-{{- $container_type := env "CHEZMOI_CONTAINER_TYPE" }}
+{{- /*
+  Determine the container type.
+
+  Precedence:
+    1. CHEZMOI_CONTAINER_TYPE, for the first run and for explicit overrides.
+    2. The marker file, so later `chezmoi update` runs work without the
+       environment variable.
+
+  No container type means a plain machine (the host). The container type is
+  validated by lxc-launch, and recorded by
+  .chezmoiscripts/run_before_set-container-type.sh.
+*/ -}}
+{{- $marker := printf "%s/.config/chezmoi-container-type" .chezmoi.homeDir -}}
+{{- $container_type := env "CHEZMOI_CONTAINER_TYPE" -}}
+{{- if not $container_type -}}
+  {{- if stat $marker -}}
+    {{- $container_type = include $marker | trim -}}
+  {{- end -}}
+{{- end -}}
 [user]
 {{- if eq $container_type "ai" }}
 	name = dangertoaster
