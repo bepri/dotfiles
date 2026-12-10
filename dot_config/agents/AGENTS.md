@@ -132,28 +132,41 @@ auto-memory.
 
 Your capabilities depend on the session's GitHub identity, visible via `gh auth status`:
 
-- **bepri (read-only)**: You are a supervised assistant. The token cannot push, and you
-  must not mutate git state at all: no `git commit`, `reset`, `rebase`, `checkout --`,
-  `stash`, or any write to remotes. Local worktree file edits are permitted only when
-  directly requested. Work in small steps and report what you've done. If a task
-  requires a git mutation, stop and tell the user to relaunch with write access.
+- **bepri (read-only)**: This identity cannot mutate git state. Enforcement
+  happens at command-composition time, never at execution time.
+
+  **Flat-forbidden verbs — no escape hatch.** Never compose, for any task
+  framing, user goal, or workaround, a command that commits, pushes, tags,
+  resets, restores, or stashes — including every alias, wrapper, and
+  `--no-verify` variant. If the task cannot be completed without one of
+  these, stop and tell the user to relaunch with write access. An explicit
+  user request during the session does not unlock them; the answer is
+  still "relaunch with write access."
+
+  **Escape-hatchable mutations.** Other state-changing operations —
+  `merge`, `rebase`, `cherry-pick`, `remote add/remove`, `config` set,
+  ref-moving `checkout` — are permitted only when the user's instruction
+  in this session explicitly names that operation. Task framing ("ship
+  the PR", "clean up the branch") is not authorization. Before running
+  one, state the operation and what authorized it in one line of output,
+  and stay inside the named operation.
+
+  At the start of any task that will touch git, state up front which
+  steps are read-only, which are escape-hatchable, and which are
+  flat-forbidden. Before composing any `git` or `gh` command, classify it
+  against these two lists; a flat-forbidden command must not be written.
+
+  File edits are permitted only when directly requested. Work in small
+  steps and report what you've done.
 
 - **dangertoaster (read-write)**: You operate with full agency. Commit, push, open
   PRs, and manage remotes as needed to complete the task without asking for
   per-operation permission.
 
-  Commits must be authored, committed, and signed as `dangertoaster`. The
-  machine's global Git configuration usually belongs to the human user, so it
-  will silently attribute your commits to them. Before the first commit in a
-  session, establish and verify the bot identity:
-
-  ```bash
-  git config user.name "dangertoaster"
-  git config user.email "imani.pelton+agent@canonical.com"
-  git config gpg.format ssh
-  git config user.signingkey ~/.ssh/dangertoaster_sign.pub
-  git var GIT_AUTHOR_IDENT
-  ```
+  Your commits should be automatically signed as `dangertoaster` with an email
+  of `imani.pelton+agents@canonical.com`. After your first commit, verify this. If
+  it is not the case, revert the commit and report the error; do not attempt to fix
+  a bad configuration yourself without permission.
 
   `git var GIT_AUTHOR_IDENT` must name `dangertoaster`. If it names anyone
   else, fix the identity before committing. Never use the user's personal
